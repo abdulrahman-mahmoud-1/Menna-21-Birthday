@@ -1,0 +1,381 @@
+:root {
+    --neon-pink: #ff00de;
+    --neon-blue: #03e9f4;
+    --bg-dark: #050505;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* --- DYNAMIC STARFIELD BACKGROUND --- */
+#starfield {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(circle at center, #1b1b1b 0%, #050505 100%);
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: twinkle var(--duration) infinite;
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* --- CSS BUNTING --- */
+.bunting-css {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+.flag {
+    width: 30px;
+    height: 45px;
+    clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+    animation: sway 3s ease-in-out infinite alternate;
+    transform-origin: top;
+}
+
+.flag:nth-child(odd) {
+    background-color: var(--neon-pink);
+}
+
+.flag:nth-child(even) {
+    background-color: var(--neon-blue);
+}
+
+@keyframes sway {
+    from {
+        transform: rotate(-10deg);
+    }
+
+    to {
+        transform: rotate(10deg);
+    }
+}
+
+/* --- PAGE STYLES --- */
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: center;
+    padding: 20px;
+}
+
+.hidden {
+    opacity: 0;
+    transform: translateY(30px);
+    pointer-events: none;
+    visibility: hidden;
+}
+
+/* --- NEON RING & COUNTDOWN --- */
+.ring-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.neon-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: conic-gradient(var(--neon-pink), var(--neon-blue), var(--neon-pink));
+    animation: rotate 2s linear infinite;
+    -webkit-mask: radial-gradient(transparent 65%, black 66%);
+    box-shadow: 0 0 20px var(--neon-pink);
+}
+
+@keyframes rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#countdown-number {
+    font-size: 6rem;
+    color: var(--neon-pink);
+    font-family: 'Caveat';
+    text-shadow: 0 0 20px var(--neon-pink);
+}
+
+/* --- BUTTONS --- */
+.main-btn {
+    background: linear-gradient(45deg, #ff007f, #ff4dff);
+    border: none;
+    padding: 15px 40px;
+    border-radius: 50px;
+    color: white;
+    font-family: 'Caveat', cursive;
+    font-size: 1.6rem;
+    cursor: pointer;
+    box-shadow: 0 0 15px var(--neon-pink);
+    margin-top: 25px;
+    transition: 0.3s ease;
+}
+
+.main-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 30px var(--neon-pink);
+}
+
+/* --- CAKE --- */
+.cake {
+    position: relative;
+    width: 200px;
+    height: 150px;
+    margin-top: 20px;
+}
+
+.layer {
+    position: absolute;
+    width: 100%;
+    background: #4a2c2a;
+    border-radius: 10px;
+    box-shadow: inset 0 -5px 10px rgba(0, 0, 0, 0.3);
+}
+
+.layer-bottom {
+    height: 60px;
+    bottom: 0;
+}
+
+.layer-middle {
+    height: 50px;
+    bottom: 40px;
+    width: 90%;
+    left: 5%;
+    background: #5d3a37;
+}
+
+.layer-top {
+    height: 40px;
+    bottom: 75px;
+    width: 80%;
+    left: 10%;
+    background: #704844;
+}
+
+.icing {
+    position: absolute;
+    width: 80%;
+    height: 20px;
+    background: #fff;
+    top: 35px;
+    left: 10%;
+    border-radius: 20px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+}
+
+.candle {
+    width: 8px;
+    height: 35px;
+    background: #e63946;
+    position: absolute;
+    top: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.flame {
+    width: 15px;
+    height: 25px;
+    background: #ffb703;
+    border-radius: 50% 50% 20% 20%;
+    position: absolute;
+    top: -25px;
+    left: -3px;
+    box-shadow: 0 0 20px #fb8500, 0 0 40px #ff00de;
+    animation: flicker 0.1s infinite alternate;
+}
+
+@keyframes flicker {
+    from {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    to {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+
+/* --- REPLACE THE OLD .balloon STYLES WITH THIS --- */
+.balloon {
+    position: absolute;
+    width: 65px;
+    height: 85px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: inset -5px -10px 15px rgba(0, 0, 0, 0.2), 0 0 15px rgba(255, 255, 255, 0.2);
+    /* This connects to the JS variables for random movement */
+    animation: floatAround var(--float-speed) ease-in-out infinite alternate;
+}
+
+@keyframes floatAround {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(var(--drift-x), var(--drift-y));
+    }
+}
+
+/* Style for the words that will pop up anywhere on the screen */
+/* Style for the revealed words appearing exactly where the balloon was */
+.popped-word {
+    position: fixed;
+    z-index: 1000;
+    font-family: 'Caveat', cursive;
+    font-size: 2.2rem;
+    color: white;
+    text-shadow: 0 0 15px var(--neon-pink), 0 0 30px var(--neon-pink);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    /* Centers the word on the click point */
+    animation: wordStayAndFade 2.5s ease-out forwards;
+}
+
+@keyframes wordStayAndFade {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+
+    15% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -100%) scale(1);
+    }
+
+    /* Floats up slightly */
+}
+
+@keyframes wordAppear {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) rotate(-10deg);
+    }
+
+    20% {
+        opacity: 1;
+        transform: scale(1.2) rotate(5deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-100px) scale(1) rotate(0deg);
+    }
+}
+
+/* --- CARD --- */
+.card-wrapper {
+    perspective: 1500px;
+    width: 300px;
+    height: 420px;
+    margin: 20px 0;
+}
+
+#card-body {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card-front,
+.card-inside {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.card-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-inside {
+    background: white;
+    color: #222;
+    transform: rotateY(180deg);
+    padding: 30px;
+    text-align: left;
+}
+
+.scroll-content {
+    height: 100%;
+    overflow-y: auto;
+    font-family: 'Caveat';
+    font-size: 1.6rem;
+    line-height: 1.5;
+    padding-right: 10px;
+}
+
+.open-card {
+    transform: rotateY(180deg);
+}
+
+.neon-text {
+    font-family: 'Caveat';
+    color: var(--neon-pink);
+    text-shadow: 0 0 15px var(--neon-pink);
+}
+

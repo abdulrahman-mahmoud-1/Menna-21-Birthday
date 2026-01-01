@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Experience ❤️</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@300;600&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="starfield"></div>
+
+    <div id="bunting" class="bunting-css">
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+    </div>
+
+    <section id="page-1" class="page">
+        <div class="ring-container">
+            <div class="neon-ring"></div>
+            <h1 id="countdown-number">3</h1>
+        </div>
+        <p class="neon-text" style="font-size: 1.8rem; margin-top: 30px;">Preparing your universe...</p>
+    </section>
+
+    <section id="page-2" class="page hidden">
+        <img src="images/2abO6UeaTLBoZRCL9wZZ0yEScdU-mobile.jpg" style="width: 160px;" alt="Panda">
+        <h2 class="neon-text" style="font-size: 2.8rem;">A Beauty was born today,<br>21 years ago!</h2>
+        <p style="font-style: italic; margin-top: 15px; font-size: 1.2rem;">The stars aligned for you...</p>
+        <button onclick="showPage(3)" class="main-btn">🎁 Step Inside</button>
+    </section>
+
+    <section id="page-3" class="page hidden">
+        <h2 id="hbd-text" class="neon-text hidden" style="font-size: 3rem; margin-bottom: 25px;">Happy Birthday, Menna! 🎉♥️</h2>
+        <div class="cake">
+            <div class="layer layer-bottom"></div>
+            <div class="layer layer-middle"></div>
+            <div class="layer layer-top"></div>
+            <div class="icing"></div>
+            <div class="candle">
+                <div id="flame" class="flame hidden"></div>
+            </div>
+        </div>
+        <button id="light-btn" onclick="lightCandle()" class="main-btn">🔥 Make a Wish</button>
+    </section>
+
+    <section id="page-4" class="page hidden">
+        <h2 class="neon-text" style="font-size: 2.5rem;">Pop to reveal my thoughts</h2>
+        <div id="balloon-cluster"></div>
+        <button id="next-to-card" onclick="showPage(5)" class="main-btn hidden">Read My Letter ➔</button>
+    </section>
+
+    <section id="page-5" class="page hidden">
+        <h2 class="neon-text" style="font-size: 2.5rem; margin-bottom: 15px;">To You, Heart to Heart</h2>
+        <div class="card-wrapper">
+            <div id="card-body">
+                <div class="card-front">
+                    <img src="images/41T1OBgt6JL.jpg"
+                        alt="Cover">
+                    <div style="position: absolute; bottom: 30px; width: 100%; text-align: center;">
+                        <span onclick="openCard()"
+                            style="background: var(--neon-pink); padding: 8px 25px; border-radius: 25px; cursor: pointer; font-weight: bold; font-size: 1rem; box-shadow: 0 0 20px var(--neon-pink);">
+                            TAP TO OPEN ❤️</span>
+                    </div>
+                </div>
+                <div class="card-inside">
+                    <div id="letter-content" class="scroll-content"></div>
+                </div>
+            </div>
+        </div>
+        <button onclick="location.reload()" class="main-btn">Replay the Magic Travel ➔</button>
+    </section>
+
+    <script src="script.js"></script>
+    </body>
+
+</html>
